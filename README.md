@@ -8,7 +8,7 @@ Fetch **merged** GitHub pull requests and write `output/merged_prs.csv`.
 ./run.sh
 ```
 
-`run.sh` uses `GITHUB_TOKEN` if set, otherwise `gh auth token`. It installs `requirements.txt` into `.venv` and writes `output/merged_prs.csv`.
+`run.sh` uses `GITHUB_TOKEN` if set, otherwise `gh auth token`. It installs `requirements.txt` into `.venv` and writes `output/merged_prs.csv` (overwrites that file).
 
 Direct CLI:
 
