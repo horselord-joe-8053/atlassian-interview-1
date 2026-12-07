@@ -8,6 +8,7 @@ Portable lessons from this repo. Project-only notes would go in `war_stories/WAR
 2. [Story index](#story-index) — numbered lessons.
 3. [1. Closed GitHub PRs are not merged PRs](#war-story-1)
 4. [2. Pull list JSON omits additions and deletions](#war-story-2)
+5. [3. Empty GitHub repos cannot host a pull request](#war-story-3)
 
 ---
 
@@ -35,6 +36,7 @@ Portable lessons from this repo. Project-only notes would go in `war_stories/WAR
 <tbody>
 <tr><td style="background:#e3f2fd;padding:8px;text-align:right">1</td><td style="padding:8px;background:#fff3e0"><a href="#war-story-1">Closed GitHub PRs are not merged PRs</a></td><td style="padding:8px;background:#fff3e0">Filter <code>merged_at</code>; do not treat <code>state=closed</code> as merged.</td></tr>
 <tr><td style="background:#e3f2fd;padding:8px;text-align:right">2</td><td style="padding:8px;background:#e8f5e9"><a href="#war-story-2">Pull list JSON omits additions and deletions</a></td><td style="padding:8px;background:#e8f5e9">Stats live on the single-PR GET, not the list payload.</td></tr>
+<tr><td style="background:#e3f2fd;padding:8px;text-align:right">3</td><td style="padding:8px;background:#ede7f6"><a href="#war-story-3">Empty GitHub repos cannot host a pull request</a></td><td style="padding:8px;background:#ede7f6">Push one commit on <code>main</code> before <code>gh pr create</code>.</td></tr>
 </tbody>
 </table>
 
@@ -120,3 +122,33 @@ for item in listed:
 <h3 id="war-story-2-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">2.5 Takeaway</h3>
 
 When a report field is missing from the list endpoint, fetch the resource — do not invent zeros or copy a field that only exists on fixtures.
+
+---
+
+<h2 id="war-story-3" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">3. Empty GitHub repos cannot host a pull request</h2>
+
+**creation:** 261208-100700
+**last_updated:** 261208-100700
+**keywords:** git, github, empty repository, pull request, default branch
+**difficulty:** 2
+**significance:** 6
+
+<h3 id="war-story-3-sec-1" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">3.1 Context</h3>
+
+The work had to land through `feature/mod-1` and `gh pr create` / `gh pr merge`. The clone was an **empty** GitHub repository: no commits, no default branch.
+
+<h3 id="war-story-3-sec-2" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">3.2 Root Cause</h3>
+
+A pull request needs a **base ref**. GitHub does not create `main` until the first push. `gh pr create` against a zero-commit remote has nothing to target.
+
+<h3 id="war-story-3-sec-3" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">3.3 Key Insight</h3>
+
+<span style="background:#fff3e0;padding:2px 6px">Bootstrap `main` with a tiny commit, then branch</span>. The feature PR should carry the real change; the first push only exists so GitHub has a base.
+
+<h3 id="war-story-3-sec-4" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">3.4 Resolution</h3>
+
+Pushed README + `.gitignore` to `main`, then created `feature/mod-1` for the exporter. After squash-merge, `./run.sh` saw PR **#1** as the first merged row.
+
+<h3 id="war-story-3-sec-5" style="color:#00695c;font-size:1.05em;font-weight:600;margin-top:0.85em">3.5 Takeaway</h3>
+
+On a new GitHub repo, push `main` first — `gh pr create` cannot invent the base branch.

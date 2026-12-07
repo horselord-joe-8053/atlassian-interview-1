@@ -1,6 +1,6 @@
 ---
 title: Merged GitHub pull requests to CSV
-status: new
+status: completed
 authored: 2026-12-08
 execution: implreftdd — TDD chain 2 (onlyreftdd plan)
 ---
@@ -166,24 +166,24 @@ TDD mode phase 5: smoke-after-delete — README runbook after code is green.
 
 ---
 
-<h2 id="phase-6" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">10. Phase 6 — Feature branch PR</h2>
+<h2 id="phase-6" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">[X] 10. Phase 6 — Feature branch PR</h2>
 
 TDD mode phase 6: smoke-after-delete — merge `feature/mod-1` with `gh`.
 
-- [ ] Commit fetcher, tests, plan, docs on `feature/mod-1`.
-- [ ] `gh pr create` targeting `main`.
-- [ ] `gh pr merge` (merge commit or squash — squash is fine).
-- [ ] Confirm merged-PR list is non-empty for this repo.
+- [X] Commit fetcher, tests, plan, docs on `feature/mod-1`.
+- [X] `gh pr create` targeting `main`.
+- [X] `gh pr merge` (merge commit or squash — squash is fine).
+- [X] Confirm merged-PR list is non-empty for this repo.
 
 ---
 
-<h2 id="phase-7" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">11. Phase 7 — Live CSV</h2>
+<h2 id="phase-7" style="color:#1565c0;font-size:1.22em;font-weight:650;border-left:4px solid #42a5f5;padding-left:10px;margin-top:1.1em">[X] 11. Phase 7 — Live CSV</h2>
 
 TDD mode phase 7: smoke-after-delete — run the fetcher against the just-merged PR.
 
-- [ ] On up-to-date `main`, run `./run.sh`.
-- [ ] `output/merged_prs.csv` has the locked header and at least one row (the `feature/mod-1` PR).
-- [ ] Commit the generated CSV on `main` (artifact deliverable; no second feature-branch requirement).
+- [X] On up-to-date `main`, run `./run.sh`.
+- [X] `output/merged_prs.csv` has the locked header and at least one row (the `feature/mod-1` PR).
+- [X] Commit the generated CSV on `main` (artifact deliverable; no second feature-branch requirement).
 
 ---
 

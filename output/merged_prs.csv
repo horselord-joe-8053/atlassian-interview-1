@@ -1,0 +1,2 @@
+pr_number,pr_title,pr_url,additions,deletions,created_at,merged_at,time_to_merge_seconds,author_login,author_id,author_html_url,author_type,merger_login,merger_id,merger_html_url,merger_type
+1,Add merged pull request CSV exporter,https://github.com/horselord-joe-8053/atlassian-interview-1/pull/1,827,1,2026-12-07T23:06:18Z,2026-12-07T23:06:26Z,8,horselord-joe-8053,52771159,https://github.com/horselord-joe-8053,User,horselord-joe-8053,52771159,https://github.com/horselord-joe-8053,User
