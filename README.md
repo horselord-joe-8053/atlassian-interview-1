@@ -26,7 +26,7 @@ GITHUB_TOKEN="$(gh auth token)" .venv/bin/python fetch_merged_prs.py \
 .venv/bin/python -m pytest
 ```
 
-HTTP is mocked. Tests do not call GitHub.
+HTTP is mocked. Tests do not call GitHub. Run them from the repo root.
 
 ## CSV columns
 
